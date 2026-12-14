@@ -580,8 +580,9 @@ melonds_core_poll_input (HsCore *core, HsInputState *input_state)
   self->console->SetKeyMask (mask);
 
   if (input_state->nintendo_ds.touch_pressed) {
-    u16 x = (u16) round (input_state->nintendo_ds.touch_x * SCREEN_WIDTH);
-    u16 y = (u16) round (input_state->nintendo_ds.touch_y * SCREEN_HEIGHT);
+    u16 x = CLAMP ((u16) floor (input_state->nintendo_ds.touch_x * SCREEN_WIDTH), 0, SCREEN_WIDTH - 1);
+    u16 y = CLAMP ((u16) floor (input_state->nintendo_ds.touch_y * SCREEN_HEIGHT), 0, SCREEN_HEIGHT - 1);
+
     self->console->TouchScreen (x, y);
   } else {
     self->console->ReleaseScreen ();
